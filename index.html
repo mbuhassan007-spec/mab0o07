@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>استمارة زيارة صفية - متوسطة القادسية</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body dir="rtl">
+  <div class="container">
+
+    <!-- ترويسة رسمية مرنة -->
+    <header class="official-header">
+      <div class="header-logos">
+        <img src="https://salogos.org/wp-content/uploads/2023/04/moe-1000x443.png" alt="وزارة التعليم" class="logo-moe">
+        <img src="school-logo.png" alt="شعار مدرسة متوسطة القادسية" class="logo-school" id="schoolLogo">
+      </div>
+      <div>
+        <div class="header-line">وزارة التعليم</div>
+        <div class="header-line">إدارة التعليم بالمنطقة الشرقية</div>
+        <div class="header-line">مدرسة متوسطة القادسية</div>
+      </div>
+    </header>
+
+    <h2 class="form-title">استمارة زيارة صفية</h2>
+
+    <div class="progressbar-container">
+      <div id="progress-label">التقدم:</div>
+      <div id="progressBar">
+        <div id="progressBarFill">0%</div>
+      </div>
+    </div>
+
+    <form id="visitForm">
+
+      <!-- العناصر الرئيسية مع شرح لكل حقل -->
+      <label>التاريخ واليوم:</label>
+      <input type="date" name="visit_date" required>
+      <small>لتوثيق موعد الزيارة بدقة.</small>
+
+      <label>المجال العام/التخصص:</label>
+      <input type="text" name="major" required>
+      <small>تحديد المجال أو التخصص محل التقييم.</small>
+
+      <label>اسم المعلم:</label>
+      <input type="text" name="teacher_name" required>
+      <small>معرفة المعلم المسؤول عن الحصة.</small>
+
+      <label>المدرسة:</label>
+      <input type="text" name="school_name" required>
+      <small>توضيح المدرسة التي تمت فيها الزيارة.</small>
+
+      <label>عنوان الدرس:</label>
+      <input type="text" name="lesson_title" required>
+      <small>تسجيل اسم الدرس أو موضوع الحصة.</small>
+
+      <label>رقم الحصة:</label>
+      <input type="text" name="period_number" required>
+      <small>ترقيم الحصة ضمن الجدول المدرسي.</small>
+
+      <label>الفصل الدراسي:</label>
+      <input type="text" name="class_number" required>
+      <small>تحديد الصف المدرسة المستهدف في الزيارة.</small>
+
+      <label>المادة:</label>
+      <input type="text" name="subject" required>
+      <small>بيان المادة المرصودة.</small>
+
+      <label>نوع الزيارة:</label>
+      <input type="text" name="visit_type" required placeholder="حضوري/عن بعد">
+      <small>يعبر عن نمط الزيارة وتوثيقها.</small>
+
+      <label>رقم الزيارة:</label>
+      <input type="number" name="visit_number" required>
+      <small>العدد التسلسلي للزيارة للمتابعة والتوثيق.</small>
+
+      <label>عدد الغائبين:</label>
+      <input type="number" name="absent_count" required>
+      <small>تأثير الحضور على التقييم الصفّي.</small>
+
+      <label>عدد الحاضرين:</label>
+      <input type="number" name="present_count" required>
+      <small>حصر التفاعل الحصصي بدقة.</small>
+
+      <label>عدد الطلاب الكلي:</label>
+      <input type="number" name="total_students" required>
+      <small>قياس النسبة العامة للحضور والغياب.</small>
+
+      <fieldset>
+        <legend>طرق معرفة مستوى التعليم</legend>
+        <input type="checkbox" name="observation" value="الزيارة الصفية">
+        <label>مشاهدة الدرس (زيارة صفية)</label>
+        <input type="checkbox" name="meeting_teacher" value="اجتماع مع المعلم">
+        <label>اجتماع بالمعلم</label>
+        <input type="checkbox" name="external_activity" value="نشاط خارجي">
+        <label>متابعة الأنشطة خارج الصف</label>
+        <input type="checkbox" name="written_prep" value="الإعداد الكتابي">
+        <label>مراجعة الإعداد الكتابي</label>
+        <input type="checkbox" name="admin_discussion" value="مناقشة المدير">
+        <label>مناقشة مدير المدرسة أو الوكيل</label>
+        <input type="checkbox" name="students_test" value="اختبار قصير للطلاب">
+        <label>اختبار قصير للطلاب</label>
+        <input type="checkbox" name="other" value="طرق أخرى">
+        <label>طرق أخرى</label>
+        <input type="text" name="other_methods">
+        <small>تدعم الصورة الشاملة لتقييم مستوى التعليم بطرق متنوعة.</small>
+      </fieldset>
+
+      <!-- بنود التقييم التفصيلية مع شرح لكل بند -->
+      <fieldset>
+        <legend>مسؤولية وسلوك المعلم</legend>
+        <label>تحمل المسؤولية: <input type="number" min="1" max="5" name="responsibility"></label>
+        <small>جدية المعلم في تنفيذ واجباته.</small>
+        <label>حسن التعامل: <input type="number" min="1" max="5" name="good_behavior"></label>
+        <small>لباقة وتعاون واحترام المعلم للجميع.</small>
+        <label>القدوة الحسنة: <input type="number" min="1" max="5" name="good_example"></label>
+        <small>المعلم كنموذج للسلوك والقيم.</small>
+        <label>الالتزام بالأنظمة والتعليمات: <input type="number" min="1" max="5" name="compliance"></label>
+        <small>مدى التقيد بلوائح المدرسة ووسائل السلامة المهنية.</small>
+        <label>تطبيق أخلاقيات المهنة: <input type="number" min="1" max="5" name="ethics"></label>
+        <small>مدى مراعاة المعلم للقيم المهنية.</small>
+      </fieldset>
+
+      <fieldset>
+        <legend>التعاون والتواصل</legend>
+        <label>التعاون مع الإدارة والزملاء: <input type="number" min="1" max="5" name="teamwork"></label>
+        <small>فاعلية العمل مع الطاقم وتنمية بيئة إيجابية.</small>
+        <label>المشاركة بالأنشطة المدرسية: <input type="number" min="1" max="5" name="participation"></label>
+        <small>إسهام المعلم في أنشطة المدرسة.</small>
+        <label>التعامل الإيجابي مع الطلاب والأهالي: <input type="number" min="1" max="5" name="positive_relation"></label>
+        <small>بناء العلاقات والتواصل خارج وداخل الدرس.</small>
+        <label>تقبل التوجيهات وآداب الحوار: <input type="number" min="1" max="5" name="accept_guidance"></label>
+        <small>الاستجابة للنقد والتوجيه بلطف واحترام.</small>
+      </fieldset>
+
+      <!-- يمكنك إكمال بقية فيلدسيتات التخصص، مثل: التطوير المهني، التخطيط والإعداد، الاستراتيجيات، التقويم، البيئة الصفية، التحصيل، إلخ، مع شروحات مبسطة بعد كل بند-->
+
+      <label>برامج التطوير المقترحة:</label>
+      <textarea name="proposed_programs"></textarea>
+      <small>اقتراح مسارات تطويرية لتجويد الأداء.</small>
+
+      <label>التوصيات أو الملاحظات:</label>
+      <textarea name="recommendations"></textarea>
+      <small>كتابة نتائج نهائية وملاحظات للمدرسة والمعلم.</small>
+
+      <label>التحديات والصعوبات:</label>
+      <textarea name="difficulties"></textarea>
+      <small>توثيق المعوقات وأثرها على تحصيل الأهداف.</small>
+
+      <label>مستوى الأداء العام:</label>
+      <select name="overall_performance">
+        <option value="ممتاز">ممتاز</option>
+        <option value="جيد جدًا">جيد جدًا</option>
+        <option value="جيد">جيد</option>
+        <option value="مقبول">مقبول</option>
+        <option value="ضعيف">ضعيف</option>
+      </select>
+      <small>التقييم العام استنادًا لمجمل البنود السابقة.</small>
+
+      <div class="actions">
+        <button type="button" onclick="printForm()">طباعة</button>
+        <button type="button" onclick="savePDF()">حفظ PDF</button>
+        <button type="button" onclick="shareWhatsApp()">إرسال واتساب</button>
+      </div>
+      <div id="formMessage"></div>
+    </form>
+
+    <div class="signatures">
+      <div class="sign-right">
+        <span>وكيل المدرسة</span><br>
+        <span>مصطفى بن أحمد بوحسن</span>
+      </div>
+      <div class="sign-left">
+        <span>مدير المدرسة</span><br>
+        <span>يوسف بن أحمد الزقعان</span>
+      </div>
+    </div>
+
+    <footer>
+      <hr>
+      <div class="smart-note">
+        ملاحظة ذكية: <span>تستطيع إضافة أو إعادة ترتيب البنود لتناسب احتياج كل إدارة أو تخصص بسهولة تامة.</span>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
